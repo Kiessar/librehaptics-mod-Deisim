@@ -1,0 +1,87 @@
+{
+ "out_dir": ".",
+ "name": "DeisimEventTap",
+ "guid": "dev.chris.eventforge.deisim",
+ "variant": "LhNative",
+ "game": "deisim",
+ "unity": "mono",
+ "active_game": "pc-Deisim",
+ "managed_dir": "$(GameDir)/Deisim_Data/Managed",
+ "events": [
+  {
+   "index": 0,
+   "id": "Human.TakeFallDamage",
+   "category": "damage",
+   "score": 0.9
+  },
+  {
+   "index": 1,
+   "id": "Realms.RealmManager.OnLeaderDie",
+   "category": "death",
+   "score": 0.88
+  },
+  {
+   "index": 2,
+   "id": "Exploder.Explode",
+   "category": "impact",
+   "score": 0.8
+  },
+  {
+   "index": 3,
+   "id": "Human.Explode",
+   "category": "impact",
+   "score": 0.8
+  },
+  {
+   "index": 4,
+   "id": "Human.Heal",
+   "category": "item",
+   "score": 0.75
+  },
+  {
+   "index": 5,
+   "id": "Human.Die()",
+   "category": "death",
+   "score": 0.74
+  },
+  {
+   "index": 6,
+   "id": "Human.Burn",
+   "category": "status",
+   "score": 0.66
+  },
+  {
+   "index": 7,
+   "id": "HumanAnimationEvenReceiver.HammerHitGround",
+   "category": "damage",
+   "score": 0.66
+  }
+ ],
+ "player": {
+  "type": "Human",
+  "namespace": "",
+  "full_name": "Human",
+  "assembly": "Assembly-CSharp.dll",
+  "score": 0.65,
+  "hp_fields": [
+   "Hp"
+  ],
+  "damage_methods": [
+   "TakeFallDamage"
+  ]
+ },
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build DeisimEventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/DeisimEventTap.dll"
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-Deisim",
+  "name": "Deisim",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for Deisim (Steam appid 525680, Unity Mono). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 8 hooks, 8 LHFX rules, 8 effect tags: Human fall damage, Human dies, Realm leader dies, Human explodes, Big explosion, Human healed, Human burns, Hammer strikes ground",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 525680,
+      "steamFolderName": "Deisim",
+      "executableNames": [
+        "Deisim.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/Deisim"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-Deisim/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 5 (Mono) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 8 hooks, 8 LHFX rules. Requires BepInEx 5.4.x x64 already installed in the game folder; the zip carries only DeisimEventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.deisim.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "DeisimEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "DeisimEventTap-0.1.0-beta.zip",
+            "assetPattern": "DeisimEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-Deisim/releases/download/v0.1.0-beta/DeisimEventTap-0.1.0-beta.zip",
+            "sha256": "b37bbcb25f7a861555e1316e7e7c5196d163877bc00562f0437793141e64705c",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "DeisimEventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/DeisimEventTap"
+        ]
+      }
+    }
+  }
+}
